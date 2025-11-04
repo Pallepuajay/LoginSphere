@@ -2,7 +2,7 @@
 const navbarMenu = document.querySelector(".navbar .links")
 const menuBtn = document.querySelector(".menu-btn")
 const hideMenuBtn = navbarMenu.querySelector(".close-btn")
-
+const overlay = document.querySelector(".sidebar-overlay");
 const showPopupBtn = document.querySelector(".login-btn")
 const formPopup = document.querySelector(".form-popup");
 const hidePopupBtn = document.querySelector(".form-popup .close-btn")
@@ -25,6 +25,10 @@ showPopupBtn.addEventListener("click", () => {
     document.body.classList.toggle("show-popup");
 })
 
+overlay.addEventListener("click", () => {
+  navbarMenu.classList.remove("show-menu");
+});
+
 hidePopupBtn.addEventListener("click", () => showPopupBtn.click());
 
 //hide form popup
@@ -35,14 +39,6 @@ loginSignupLink.forEach(Link => {
         
     })
 })
-
-
-
-
-
-
-
-
 
 
 
@@ -64,4 +60,18 @@ backToLoginLink.addEventListener("click", (e) => {
     formPopup.classList.remove("show-forget-pass");
 });
 
+
+// ===== SIDENAV OVERLAY CONTROL =====
+menuBtn.addEventListener("click", () => {
+  overlay.classList.toggle("active");
+});
+
+hideMenuBtn.addEventListener("click", () => {
+  overlay.classList.remove("active");
+});
+
+overlay.addEventListener("click", () => {
+  navbarMenu.classList.remove("show-menu");
+  overlay.classList.remove("active");
+});
 

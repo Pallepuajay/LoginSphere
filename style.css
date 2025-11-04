@@ -67,12 +67,15 @@ header {
 }
 .navbar .links .close-btn {
     display: none;
-    color: #000;
+    color: lightblue;
     cursor: pointer;
     position: absolute;
     right: 20px;
     top: 20px;
     font-size: 1.5rem;
+    z-index: 1001;      /* bring close button to front */
+   color: lightslategray;     /* make it pink and visible */
+
 }
 .navbar  .links a {
     color: #fff;
@@ -310,7 +313,7 @@ form button:hover {
     .navbar .logo h2 {
         
         font-size: 1.4rem;
-        color:#ff4081;
+        color:#fff;
     }
 
     .navbar .links {
@@ -373,24 +376,6 @@ body.menu-open {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
  
 .navbar .links a {
     position: relative;
@@ -423,25 +408,6 @@ body.menu-open {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Hide forget password form by default */
 .form-popup .forget-pass-box,
 .form-popup.show-forget-pass .login,
@@ -458,4 +424,86 @@ body.menu-open {
     background: url("./images/Forget.png");
     background-size: cover;
     background-position: center;
+}
+
+
+
+
+
+
+
+
+/* ======== SIDENAV OVERLAY FIX + LINK STYLING ======== */
+
+/* Overlay background when menu opens */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);  /* dark transparent overlay */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 998;
+}
+
+/* When menu is active */
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobile sidenav menu adjustments */
+@media (max-width: 950px) {
+  .navbar .links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100vh;
+    background: #fff;  /* dark sidenav background */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 80px;
+    transition: left 0.3s ease;
+    z-index: 999;
+  }
+
+  .navbar .links.show-menu {
+    left: 0;
+  }
+
+  .navbar .links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 18px 0;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  /* underline animation */
+  .navbar .links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #ff4081; /* pink underline */
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .navbar .links a:hover {
+    color: #00bcd4; /* pink text on hover */
+  }
+
+  .navbar .links a:hover::after {
+    width: 100%; /* adjust underline width */
+  }
 }
